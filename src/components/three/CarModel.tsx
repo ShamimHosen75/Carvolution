@@ -6,7 +6,8 @@ import { buildCar, createMaterials, type BuiltCar } from "./buildCar";
 import { CARBON_FINISHES, findSwatch, getCar, PAINT_FINISHES, RIM_FINISHES, TINT_OPACITY } from "@/lib/cars";
 import type { Config } from "@/lib/store";
 
-const backOut = (t: number, s = 1.4) => 1 + (s + 1) * Math.pow(t - 1, 3) + s * Math.pow(t - 1, 2);
+/** Smootherstep: zero velocity and acceleration at both ends, so parts glide in and settle without overshoot. */
+const smoother = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
 type Props = {
@@ -89,23 +90,22 @@ export default function CarModel({ carId, config, assembly, float = false, insta
     const ws = typeof wheelSpin === "number" ? wheelSpin : wheelSpin.current;
     if (ws) built.spins.forEach((s) => (s.rotation.z -= dt * ws * (s.userData.dir ?? 1)));
 
-    // Assembly
+    // Assembly: every part travels in a straight line to its seat, staggered by build order.
     const goal = assembly ? assembly.current : 1;
-    smooth.current += (goal - smooth.current) * (1 - Math.exp(-dt * 7));
+    smooth.current += (goal - smooth.current) * (1 - Math.exp(-dt * 4));
+    if (Math.abs(goal - smooth.current) < 1e-4) smooth.current = goal;
     const p = smooth.current;
     const t = state.clock.elapsedTime;
-    const n = built.meta.length;
+    const STAGGER = 0.3;
     built.meta.forEach((pm, i) => {
       const obj = built.parts[pm.name];
-      const start = (pm.order / 14) * 0.62;
-      const local = clamp01((p - start) / 0.38);
-      const e = local >= 1 ? 1 : backOut(local, 1.1);
+      const delay = (pm.order / 14) * STAGGER;
+      const e = smoother(clamp01((p - delay) / (1 - STAGGER)));
       const inv = 1 - e;
-      const bob = float ? Math.sin(t * 0.9 + i * 1.7) * 0.06 * inv : 0;
+      const drift = float ? inv : 0;
       tmpV.copy(pm.offset).multiplyScalar(inv);
-      obj.position.set(tmpV.x, tmpV.y + bob, tmpV.z);
-      obj.rotation.set(pm.rot.x * inv + (float ? Math.sin(t * 0.5 + i) * 0.04 * inv : 0), pm.rot.y * inv, pm.rot.z * inv);
-      void n;
+      obj.position.set(tmpV.x, tmpV.y + Math.sin(t * 0.8 + i * 1.7) * 0.05 * drift, tmpV.z);
+      obj.rotation.set(Math.sin(t * 0.5 + i) * 0.02 * drift, pm.rot.y * inv, pm.rot.z * inv);
     });
   });
 

@@ -172,7 +172,7 @@ img { max-width: 100%; display: block; }
 @media (hover: none) { .cursor { display: none; } }
 
 /* ---------- hero story ---------- */
-.story { position: relative; height: 520vh; background: var(--ink); color: #fff; }
+.story { position: relative; height: 420vh; background: var(--ink); color: #fff; }
 .story-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .story-canvas { position: absolute; inset: 0; }
 .story-bg { position: absolute; inset: 0; background:

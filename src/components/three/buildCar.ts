@@ -318,7 +318,7 @@ export function buildCar(spec: BodySpec, m: CarMaterials) {
   };
 
   /* Chassis + axles */
-  const chassis = addPart("chassis", "Carbon tub", 0, [0, -0.6, 0], [0, 0, 0]);
+  const chassis = addPart("chassis", "Carbon tub", 0, [0, -0.15, 0], [0, 0, 0]);
   const floor = mesh(roundedBox(L * 0.84, 0.06, hw(0) * 1.7, 0.02), m.carbon);
   floor.position.y = spec.ride + 0.04;
   chassis.add(floor);
@@ -332,7 +332,7 @@ export function buildCar(spec: BodySpec, m: CarMaterials) {
 
   /* Engine */
   const engineX = spec.engine === "v6" ? spec.wheel.front - 0.55 : spec.engine === "flat6" ? spec.wheel.rear - 0.35 : spec.wheel.rear + 0.62;
-  const engine = addPart("engine", spec.engine === "v12" ? "V12 engine" : spec.engine === "v6" ? "V6 engine" : "Flat-six", 1, [0, 2.0, 0], [0.3, 0.6, 0.15]);
+  const engine = addPart("engine", spec.engine === "v12" ? "V12 engine" : spec.engine === "v6" ? "V6 engine" : "Flat-six", 1, [-0.6, 1.6, 0], [0, 0.2, 0]);
   const block = mesh(roundedBox(0.75, 0.32, 0.55, 0.04), m.darkMetal);
   block.position.set(engineX, 0.42, 0);
   engine.add(block);
@@ -357,7 +357,7 @@ export function buildCar(spec: BodySpec, m: CarMaterials) {
   /* Interior */
   const cab = spec.cabin;
   const seatX = cab.from - (cab.from - cab.to) * 0.48;
-  const interior = addPart("interior", "Interior", 2, [0.9, 1.4, 0], [0, -0.3, 0]);
+  const interior = addPart("interior", "Interior", 2, [0.5, 1.3, 0], [0, 0, 0]);
   for (const side of [-1, 1]) {
     const cushion = mesh(roundedBox(0.5, 0.1, 0.46, 0.04), m.leather);
     cushion.position.set(seatX, spec.ride + 0.2, side * 0.33);
@@ -386,7 +386,7 @@ export function buildCar(spec: BodySpec, m: CarMaterials) {
   interior.add(sw);
 
   /* Body shell */
-  const body = addPart("body", "Body shell", 6, [0, 2.6, 0], [0.08, 0.1, -0.06]);
+  const body = addPart("body", "Body shell", 6, [0, 2.0, 0], [0, 0, -0.04]);
   body.add(mesh(surface(hullOpts), m.paint));
 
   // Wheel-well liners
@@ -413,7 +413,7 @@ export function buildCar(spec: BodySpec, m: CarMaterials) {
   // Black lower sills/trim strip along the side
   // Mirrors
   const mirrorX = cab.from - 0.22;
-  const mirrors = addPart("mirrors", "Mirrors", 9, [0.4, 2.4, 0], [0, 0, 0.4]);
+  const mirrors = addPart("mirrors", "Mirrors", 8.5, [0.3, 2.5, 0], [0, 0, 0]);
   for (const side of [-1, 1]) {
     const r = ring(cabOpts, mirrorX);
     const mir = mesh(roundedBox(0.13, 0.07, 0.11, 0.03), m.paint);
@@ -425,13 +425,13 @@ export function buildCar(spec: BodySpec, m: CarMaterials) {
   }
 
   /* Glass canopy */
-  const glass = addPart("glass", "Glass canopy", 7, [0.3, 3.5, 0], [0, 0, 0.14]);
+  const glass = addPart("glass", "Glass canopy", 7, [0.2, 2.8, 0], [0, 0, 0.05]);
   const glassMesh = mesh(surface(cabOpts), m.glass, false);
   glassMesh.renderOrder = 2;
   glass.add(glassMesh);
 
   /* Lights */
-  const lights = addPart("lights", "Light signature", 12, [0, 1.6, 0]);
+  const lights = addPart("lights", "Light signature", 9.5, [0.4, 1.8, 0]);
   {
     const lx = xf - 0.3;
     const r = ringAt(lx);
@@ -472,7 +472,7 @@ export function buildCar(spec: BodySpec, m: CarMaterials) {
   }
 
   /* Carbon aero */
-  const splitter = addPart("splitter", "Front splitter", 10, [2.2, 0.3, 0], [0, 0, -0.2]);
+  const splitter = addPart("splitter", "Front splitter", 9, [1.9, 0.4, 0], [0, 0, 0]);
   {
     const sx = xf - 0.42;
     const s = mesh(roundedBox(0.36, 0.03, hw(sx) * 1.45, 0.012), m.carbon);
@@ -485,7 +485,7 @@ export function buildCar(spec: BodySpec, m: CarMaterials) {
     mouth.position.set(mx - 0.08, mr.yc - mr.hy * 0.42, 0);
     splitter.add(mouth);
   }
-  const diffuser = addPart("diffuser", "Rear diffuser", 11, [-2.2, 0.3, 0], [0, 0, 0.25]);
+  const diffuser = addPart("diffuser", "Rear diffuser", 9, [-1.9, 0.6, 0], [0, 0, 0]);
   {
     const dx = xr + 0.3;
     const d = mesh(roundedBox(0.55, 0.04, hw(dx) * 1.6, 0.015), m.carbon);
@@ -508,7 +508,7 @@ export function buildCar(spec: BodySpec, m: CarMaterials) {
   }
   for (const side of [-1, 1]) {
     const name = side > 0 ? "skirtR" : "skirtL";
-    const sk = addPart(name, side > 0 ? "Side skirt R" : "Side skirt L", 8, [0, 0.2, side * 1.8]);
+    const sk = addPart(name, side > 0 ? "Side skirt R" : "Side skirt L", 8, [0, 0.5, side * 1.5]);
     const len = spec.wheel.front - spec.wheel.rear - archR * 2.05;
     const midX = (spec.wheel.front + spec.wheel.rear) / 2;
     const r = ringAt(midX);
@@ -525,7 +525,7 @@ export function buildCar(spec: BodySpec, m: CarMaterials) {
       sk.add(blade);
     }
   }
-  const wing = addPart("wing", spec.wing === "ducktail" ? "Ducktail" : "Rear wing", 13, [-1.0, 2.9, 0], [0, 0.5, 0.35]);
+  const wing = addPart("wing", spec.wing === "ducktail" ? "Ducktail" : "Rear wing", 10, [-1.3, 2.6, 0], [0, 0, 0.1]);
   if (spec.wing === "ducktail") {
     const dx = xr + 0.28;
     const r = ringAt(dx);
@@ -566,7 +566,7 @@ export function buildCar(spec: BodySpec, m: CarMaterials) {
   ] as const;
   const spins: THREE.Object3D[] = [];
   wheelNames.forEach(([name, label, wx, side], i) => {
-    const p = addPart(name, label, 3 + (i % 2) * 0.4 + Math.floor(i / 2) * 0.8, [wx > 0 ? 0.9 : -0.9, 0.5 + i * 0.15, side * 1.9], [0, 0, side * 1.4]);
+    const p = addPart(name, label, 12 + (i % 2) * 0.5 + Math.floor(i / 2) * 1.0, [wx > 0 ? 0.35 : -0.35, 0.35, side * 1.7], [0, 0, 0]);
     const w = buildWheel({ ...spec.wheel, radius: i < 2 ? wr * 0.985 : wr }, m);
     w.position.set(wx, wr, side * (spec.wheel.track - spec.wheel.width * 0.05));
     if (side < 0) w.rotation.y = Math.PI;

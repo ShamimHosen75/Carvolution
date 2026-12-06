@@ -14,20 +14,20 @@ import Magnetic from "@/components/ui/Magnetic";
 const HERO_CAR = getCar("volta");
 
 type Key = { p: number; pos: [number, number, number]; target: [number, number, number]; film: number; rot: number };
+// One continuous front three-quarter move: hold while the parts float, glide closer as they assemble, settle on the finished car.
 const KEYS: Key[] = [
-  { p: 0, pos: [8.6, 2.9, 10.6], target: [0, 1.65, 0], film: -7, rot: -0.55 },
-  { p: 0.32, pos: [-7.4, 3.6, 8.8], target: [0, 1.6, 0], film: 6, rot: 0.25 },
-  { p: 0.62, pos: [5.6, 2.2, 6.6], target: [0, 0.8, 0], film: -5, rot: 0.05 },
-  { p: 0.86, pos: [5.6, 1.45, 6.2], target: [0, 0.55, 0], film: -4, rot: 0.35 },
-  { p: 1, pos: [5.2, 1.3, 5.6], target: [0, 0.5, 0], film: -4, rot: 0.5 },
+  { p: 0, pos: [9.4, 3.9, 11.4], target: [0, 1.85, 0], film: -5.8, rot: -0.36 },
+  { p: 0.2, pos: [9.0, 3.7, 10.8], target: [0, 1.7, 0], film: -5.4, rot: -0.28 },
+  { p: 0.84, pos: [5.5, 1.55, 5.9], target: [0, 0.55, 0], film: -3.6, rot: 0.18 },
+  { p: 1, pos: [5.2, 1.4, 5.5], target: [0, 0.5, 0], film: -3.4, rot: 0.4 },
 ];
-const smooth = (t: number) => t * t * (3 - 2 * t);
+const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 function keyAt(p: number) {
   let i = 0;
   while (i < KEYS.length - 2 && p > KEYS[i + 1].p) i++;
   const a = KEYS[i];
   const b = KEYS[i + 1];
-  const t = smooth(Math.min(1, Math.max(0, (p - a.p) / (b.p - a.p))));
+  const t = ease(Math.min(1, Math.max(0, (p - a.p) / (b.p - a.p))));
   const l = (x: number, y: number) => x + (y - x) * t;
   return {
     pos: new THREE.Vector3(l(a.pos[0], b.pos[0]), l(a.pos[1], b.pos[1]), l(a.pos[2], b.pos[2])),
@@ -41,7 +41,7 @@ const LABELS: Record<string, string> = { body: "Body shell", glass: "Glass canop
 
 function Rig({ progress, carGroup }: { progress: { current: number }; carGroup: React.RefObject<THREE.Group | null> }) {
   const { camera, size } = useThree();
-  const cur = useRef({ pos: new THREE.Vector3(7.2, 2.4, 8.6), target: new THREE.Vector3(0, 1.3, 0), film: -7 });
+  const cur = useRef({ pos: new THREE.Vector3(...KEYS[0].pos), target: new THREE.Vector3(...KEYS[0].target), film: KEYS[0].film });
   const mouse = useRef({ x: 0, y: 0 });
   useEffect(() => {
     const m = (e: PointerEvent) => {
@@ -56,9 +56,9 @@ function Rig({ progress, carGroup }: { progress: { current: number }; carGroup: 
     const narrow = size.width < 820;
     const dist = narrow ? 1.55 : 1;
     const goalPos = k.pos.clone().multiplyScalar(dist);
-    goalPos.x += mouse.current.x * 0.35;
-    goalPos.y += -mouse.current.y * 0.2;
-    const a = 1 - Math.exp(-dt * 3.2);
+    goalPos.x += mouse.current.x * 0.25;
+    goalPos.y += -mouse.current.y * 0.14;
+    const a = 1 - Math.exp(-dt * 2.6);
     cur.current.pos.lerp(goalPos, a);
     cur.current.target.lerp(k.target, a);
     cur.current.film += ((narrow ? 0 : k.film) - cur.current.film) * a;
@@ -69,7 +69,7 @@ function Rig({ progress, carGroup }: { progress: { current: number }; carGroup: 
     cam.updateProjectionMatrix();
     if (carGroup.current) {
       const g = carGroup.current;
-      g.rotation.y += (k.rot + Math.sin(state.clock.elapsedTime * 0.2) * 0.04 - g.rotation.y) * a;
+      g.rotation.y += (k.rot + Math.sin(state.clock.elapsedTime * 0.2) * 0.025 - g.rotation.y) * a;
     }
   });
   return null;
@@ -140,7 +140,7 @@ function Scene({ progress, assembly, onStats }: { progress: { current: number };
 }
 
 const CHAPTERS = ["Intro", "Parts", "Assembly", "Yours"];
-const CH_POS = [0, 0.26, 0.55, 0.92];
+const CH_POS = [0, 0.2, 0.55, 0.94];
 
 export default function HeroStory() {
   const section = useRef<HTMLElement>(null);
@@ -164,28 +164,28 @@ export default function HeroStory() {
           trigger: section.current,
           start: "top top",
           end: "bottom bottom",
-          scrub: reduced ? true : 0.6,
+          scrub: reduced ? true : 1,
           onUpdate: (s) => {
             progress.current = s.progress;
-            const a = Math.min(1, Math.max(0, (s.progress - 0.42) / 0.4));
+            const a = Math.min(1, Math.max(0, (s.progress - 0.2) / 0.62));
             assembly.current = reduced ? 1 : a;
-            const c = s.progress < 0.2 ? 0 : s.progress < 0.43 ? 1 : s.progress < 0.84 ? 2 : 3;
+            const c = s.progress < 0.12 ? 0 : s.progress < 0.4 ? 1 : s.progress < 0.83 ? 2 : 3;
             setChapter(c);
             if (pct.current) pct.current.textContent = String(Math.round(a * 100)).padStart(3, "0");
             if (pct2.current) pct2.current.textContent = String(Math.round(s.progress * 100)).padStart(2, "0");
-            sticky.current?.style.setProperty("--labels", String(Math.max(0, 1 - Math.abs(s.progress - 0.3) / 0.11)));
+            sticky.current?.style.setProperty("--labels", String(Math.min(1, Math.max(0, (s.progress - 0.08) / 0.07)) * Math.max(0, 1 - a / 0.3)));
           },
         },
       });
       // 0 → 1 timeline length maps to the whole section
       const out = (el: HTMLElement, at: number) => tl.to(el, { autoAlpha: 0, y: -80, filter: "blur(8px)", duration: 0.06 }, at);
       const into = (el: HTMLElement, at: number) => tl.fromTo(el, { autoAlpha: 0, y: 80, filter: "blur(8px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.06 }, at);
-      out(chapters[0], 0.14);
-      into(chapters[1], 0.21);
-      out(chapters[1], 0.4);
-      into(chapters[2], 0.45);
-      out(chapters[2], 0.8);
-      into(chapters[3], 0.86);
+      out(chapters[0], 0.08);
+      into(chapters[1], 0.13);
+      out(chapters[1], 0.37);
+      into(chapters[2], 0.42);
+      out(chapters[2], 0.79);
+      into(chapters[3], 0.85);
       tl.to({}, { duration: 0.08 }, 0.92);
       tl.fromTo(".story-word", { xPercent: -42 }, { xPercent: -58, duration: 1 }, 0);
       tl.to(".story-bg", { opacity: 0.6, duration: 0.4 }, 0.3);
@@ -195,6 +195,7 @@ export default function HeroStory() {
     const intro = () => {
       gsap.from(".chapter-0 .split-line > span, .chapter-0 [data-intro]", { yPercent: 110, opacity: 0, duration: 1.4, ease: "expo.out", stagger: 0.08 });
       gsap.from(".story-word", { opacity: 0, y: 120, duration: 2, ease: "expo.out" });
+      gsap.fromTo(".story-canvas", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 1.8, ease: "power2.out" });
     };
     window.addEventListener("carforge:intro", intro, { once: true });
     const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin: "100px" });
