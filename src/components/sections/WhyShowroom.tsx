@@ -17,7 +17,7 @@ export default function WhyShowroom() {
   return (
     <section id="showroom" className="sec dark" data-nav="dark">
       <div className="wrap">
-        <div className="eyebrow" style={{ color: "var(--muted-d)", marginBottom: 30 }}>Why AXION</div>
+        <div className="eyebrow" style={{ color: "var(--muted-d)", marginBottom: 30 }}>Why CarForge 3D</div>
         <div className="why" data-stagger>
           {WHY.map(([t, d], i) => (
             <div key={t}>

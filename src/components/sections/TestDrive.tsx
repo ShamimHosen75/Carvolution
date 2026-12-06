@@ -66,7 +66,7 @@ export default function TestDrive() {
               <h3 className="display h3" style={{ margin: 0 }}>You are booked in.</h3>
               <p className="lede" style={{ margin: "12px auto 0" }}>This is a demo, so nothing was sent. A real booking would be confirmed by email.</p>
               <div className="ticket">
-                <div className="mono" style={{ fontSize: 10, letterSpacing: ".16em", color: "var(--signal)", marginBottom: 10 }}>AXION · DRIVE PASS</div>
+                <div className="mono" style={{ fontSize: 10, letterSpacing: ".16em", color: "var(--signal)", marginBottom: 10 }}>CARFORGE 3D · DRIVE PASS</div>
                 <div className="r"><span>Car</span><span>{car.name}</span></div>
                 <div className="r"><span>Driver</span><span>{form.name}</span></div>
                 <div className="r"><span>When</span><span>{new Date(form.date + "T12:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })} · {form.slot}</span></div>

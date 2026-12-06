@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
 import { gsap, ScrollTrigger, SplitText, prefersReduced } from "@/lib/motion";
+import { Wordmark } from "./Icons";
 
 /** Smooth scrolling, intro loader, custom cursor and text reveals for the whole page. */
 export default function Shell({ children }: { children: React.ReactNode }) {
@@ -122,7 +123,7 @@ function Loader({ onDone }: { onDone: () => void }) {
       },
     });
     tl.to(root.current, { yPercent: -100, duration: reduced ? 0.2 : 1.1, ease: "expo.inOut" }, "+=0.15");
-    tl.add(() => window.dispatchEvent(new Event("axion:intro")), "-=0.7");
+    tl.add(() => window.dispatchEvent(new Event("carforge:intro")), "-=0.7");
     return () => {
       tl.kill();
     };
@@ -131,13 +132,13 @@ function Loader({ onDone }: { onDone: () => void }) {
   return (
     <div className="loader" ref={root} aria-hidden>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <span className="eyebrow" style={{ color: "rgba(255,255,255,.6)" }}>Preparing the 3D atelier</span>
-        <span className="mono" style={{ fontSize: 11, letterSpacing: ".16em", color: "rgba(255,255,255,.5)" }}>AXION / 2027 LINE-UP</span>
+        <Wordmark className="loader-logo" />
+        <span className="mono" style={{ fontSize: 11, letterSpacing: ".16em", color: "rgba(255,255,255,.5)" }}>PREPARING 3D VIEWER</span>
       </div>
       <div>
         <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 20 }}>
           <span className="loader-count" ref={count}>000</span>
-          <span className="serif" style={{ fontSize: "clamp(22px,3vw,42px)", color: "rgba(255,255,255,.7)", paddingBottom: "2vw" }}>assembling every part</span>
+          <span className="serif" style={{ fontSize: "clamp(22px,3vw,42px)", color: "rgba(255,255,255,.7)", paddingBottom: "2vw" }}>build your own legend</span>
         </div>
         <div className="loader-bar" style={{ marginTop: 24 }}><i ref={bar} style={{ transform: "scaleX(0)" }} /></div>
       </div>

@@ -196,13 +196,13 @@ export default function HeroStory() {
       gsap.from(".chapter-0 .split-line > span, .chapter-0 [data-intro]", { yPercent: 110, opacity: 0, duration: 1.4, ease: "expo.out", stagger: 0.08 });
       gsap.from(".story-word", { opacity: 0, y: 120, duration: 2, ease: "expo.out" });
     };
-    window.addEventListener("axion:intro", intro, { once: true });
+    window.addEventListener("carforge:intro", intro, { once: true });
     const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin: "100px" });
     if (section.current) io.observe(section.current);
     return () => {
       ctx.revert();
       io.disconnect();
-      window.removeEventListener("axion:intro", intro);
+      window.removeEventListener("carforge:intro", intro);
     };
   }, []);
 
@@ -240,13 +240,13 @@ export default function HeroStory() {
         {/* Chapter 1 */}
         <div className="chapter chapter-0">
           <div className="inner">
-            <div className="eyebrow" data-intro style={{ color: "rgba(255,255,255,.65)" }}>AXION Atelier · 2027 line-up</div>
+            <div className="eyebrow" data-intro style={{ color: "rgba(255,255,255,.65)" }}>CarForge 3D · Real-time configurator</div>
             <h1 className="display h1" style={{ margin: "22px 0 26px" }}>
-              <span className="split-line"><span>Engineered</span></span>
-              <span className="split-line"><span>to be <span className="serif" style={{ color: "var(--signal)" }}>yours.</span></span></span>
+              <span className="split-line"><span>Build your</span></span>
+              <span className="split-line"><span>own <span className="serif" style={{ color: "var(--signal)" }}>legend.</span></span></span>
             </h1>
             <p className="lede" data-intro>
-              Explore every part of the Volta V12 in real-time 3D, build your own specification and book a private drive at our atelier.
+              Explore every part of the Volta V12 in real-time 3D, build your own specification and book a private drive at our showroom.
             </p>
             <div className="hero-actions" data-intro>
               <Magnetic>

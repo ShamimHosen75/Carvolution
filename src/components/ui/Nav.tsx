@@ -48,10 +48,10 @@ export default function Nav() {
       }),
     );
     const intro = () => gsap.fromTo(nav.current, { y: -90, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease: "expo.out", delay: 0.3, clearProps: "transform" });
-    window.addEventListener("axion:intro", intro, { once: true });
+    window.addEventListener("carforge:intro", intro, { once: true });
     return () => {
       triggers.forEach((t) => t.kill());
-      window.removeEventListener("axion:intro", intro);
+      window.removeEventListener("carforge:intro", intro);
     };
   }, []);
 
@@ -62,10 +62,10 @@ export default function Nav() {
 
   return (
     <>
-      <nav ref={nav} className={`nav ${light ? "light" : ""} ${hidden && !open ? "hidden" : ""}`} aria-label="Main">
+      <nav ref={nav} className={`nav ${hidden && !open ? "hidden" : ""}`} aria-label="Main">
         <a href="#top" className="brand" onClick={(e) => { e.preventDefault(); go("top"); }}>
           <BrandMark className="brand-mark" />
-          AXION
+          <span>CARFORGE<b className="brand-3d">3D</b></span>
         </a>
         <div className="nav-links">
           {LINKS.map(([id, label]) => (
@@ -75,7 +75,7 @@ export default function Nav() {
           ))}
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-          <button className={`btn sm ${light ? "" : "light"}`} onClick={() => go("test-drive")}>
+          <button className="btn sm signal" onClick={() => go("test-drive")}>
             Book a test drive
             <span className="arrow"><Arrow size={14} /></span>
           </button>

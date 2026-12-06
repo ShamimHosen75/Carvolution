@@ -52,7 +52,7 @@ function Viewer() {
     if (!url) return;
     const a = document.createElement("a");
     a.href = url;
-    a.download = "axion-configuration.png";
+    a.download = "carforge-3d-configuration.png";
     a.click();
   };
 

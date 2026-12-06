@@ -1,4 +1,6 @@
-# AXION Atelier — real-time 3D car configurator
+# CarForge 3D — Build your own legend.
+
+A real-time 3D car configurator.
 
 A single-page showroom built with Next.js 16, React Three Fiber, drei, GSAP (ScrollTrigger + SplitText), Lenis and Zustand.
 

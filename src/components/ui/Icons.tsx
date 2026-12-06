@@ -29,6 +29,10 @@ export const ZoneIcon = ({ zone, size = 16 }: { zone: string; size?: number }) =
     default: return (<svg {...b}><path d="M3 8l9-4 9 4-9 12z" /><path d="M3 8h18" /></svg>);
   }
 };
+/* eslint-disable @next/next/no-img-element */
 export const BrandMark = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 32 32" className={className} fill="none"><path d="M16 3L29 27H3z" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" /><path d="M9.5 21h13" stroke="#d7ff3c" strokeWidth="2.6" strokeLinecap="round" /></svg>
+  <img src="/brand/carforge-mark.png" alt="" className={className} width={40} height={40} />
+);
+export const Wordmark = ({ className, style }: { className?: string; style?: React.CSSProperties }) => (
+  <img src="/brand/carforge-wordmark.webp" alt="CarForge 3D — Build your own legend." className={className} style={style} width={1100} height={181} />
 );
