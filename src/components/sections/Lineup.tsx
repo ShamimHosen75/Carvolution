@@ -23,7 +23,7 @@ function Card({ car, i }: { car: CarDef; i: number }) {
     <article ref={ref} className={`car-card ${selected ? "selected" : ""}`} onPointerMove={move} onPointerLeave={leave}>
       <div className="shot">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`/renders/${car.id}.webp`} alt={`${car.name} rendered in real-time 3D`} loading="lazy" />
+        <img className="car-cut" src={`/cars/${car.id}.webp`} alt={car.name} loading="lazy" />
         <span className="idx">{String(i + 1).padStart(2, "0")} / 03</span>
         <span className="chip fam" style={{ background: "rgba(255,255,255,.75)", height: 30, fontSize: 12 }}>{car.family}</span>
       </div>

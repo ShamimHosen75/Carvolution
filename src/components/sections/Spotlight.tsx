@@ -10,7 +10,7 @@ export default function Spotlight() {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.fromTo(".spot-media img", { yPercent: -6, scale: 1.15 }, { yPercent: 6, scale: 1, ease: "none", scrollTrigger: { trigger: ".spot-media", start: "top bottom", end: "bottom top", scrub: true } });
+      gsap.fromTo(".spot-car", { xPercent: 18, scale: 0.9 }, { xPercent: -10, scale: 1.04, ease: "none", scrollTrigger: { trigger: ".spot-media", start: "top bottom", end: "bottom top", scrub: true } });
       gsap.fromTo(".spot-word", { xPercent: 10 }, { xPercent: -25, ease: "none", scrollTrigger: { trigger: ".spot-media", start: "top bottom", end: "bottom top", scrub: true } });
     }, ref);
     return () => ctx.revert();
@@ -19,7 +19,8 @@ export default function Spotlight() {
     <section id="model" ref={ref} className="dark spot" data-nav="dark">
       <div className="spot-media">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/renders/spot-volta.webp" alt="Volta V12 under studio light" />
+        <div className="spot-glow" aria-hidden />
+        <img className="spot-car" src="/cars/volta.webp" alt={CAR.name} />
         <div className="spot-word display" aria-hidden style={{ position: "absolute", top: "14vh", left: 0, fontSize: "22vw", whiteSpace: "nowrap", color: "transparent", WebkitTextStroke: "1px rgba(255,255,255,.18)", zIndex: 1 }}>
           {CAR.wordmark} · {CAR.wordmark}
         </div>

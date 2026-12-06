@@ -441,3 +441,22 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius
 .brand { letter-spacing: 0.16em; }
 .brand-3d { display: inline-block; margin-left: 6px; padding: 1px 6px 2px; border-radius: 6px; background: var(--signal); color: var(--ink); font-size: 11px; letter-spacing: 0.04em; vertical-align: 2px; }
 .loader-logo { width: clamp(180px, 22vw, 300px); height: auto; }
+
+/* Transparent car cut-outs */
+.car-card .shot img.car-cut { object-fit: contain; inset: 8% 7% 12%; width: 86%; height: 80%; transform: none; filter: drop-shadow(0 18px 14px rgba(0,0,0,.22)); }
+.car-card .shot::after { content: ""; position: absolute; left: 14%; right: 14%; bottom: 11%; height: 9%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.28), transparent); z-index: 0; }
+.car-card .shot img.car-cut { z-index: 1; }
+.car-card:hover .shot img.car-cut { transform: scale(1.06) translateX(-2%); }
+.spot-media { background: radial-gradient(70% 60% at 50% 62%, #1d1f24 0%, var(--ink) 70%); }
+.spot-media img.spot-car { inset: auto; left: 50%; top: 50%; width: min(64vw, 820px); height: auto; margin-left: calc(min(64vw, 820px) / -2); margin-top: -22vh; object-fit: contain; z-index: 2; filter: drop-shadow(0 40px 30px rgba(0,0,0,.6)); }
+.spot-glow { position: absolute; left: 50%; top: 56%; width: 70vw; height: 22vh; transform: translate(-50%, 0); border-radius: 50%; background: radial-gradient(closest-side, rgba(255,79,18,.35), transparent); filter: blur(10px); z-index: 1; }
+.craft-media { background: radial-gradient(60% 70% at 72% 55%, #23262c 0%, #0b0c0e 75%); }
+.craft-media img.craft-car { inset: auto; right: 4vw; top: 50%; left: auto; width: min(54vw, 720px); height: auto; margin-top: calc(min(54vw, 720px) * -0.24); object-fit: contain; z-index: 1; filter: drop-shadow(0 34px 26px rgba(0,0,0,.65)); }
+.craft-glow { position: absolute; right: 6vw; top: 62%; width: 52vw; height: 16vh; border-radius: 50%; background: radial-gradient(closest-side, rgba(212,249,6,.18), transparent); filter: blur(8px); }
+.craft-media::after { z-index: 2; }
+@media (max-width: 860px) {
+  .spot-media img.spot-car { width: 92vw; margin-left: -46vw; margin-top: -18vh; }
+  .craft-media img.craft-car { width: 88vw; right: 6vw; top: auto; bottom: 6%; margin-top: 0; }
+  .craft-glow { top: auto; bottom: 4%; }
+  .spot-glow { top: 40%; }
+}
