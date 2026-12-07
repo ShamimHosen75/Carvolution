@@ -1,31 +1,50 @@
 "use client";
-import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { CARS, getCar, getZone, ZONES, type ZoneId } from "@/lib/cars";
-import { encodeShare, fmt, useConfig, usePrice, useStore, type Config, type ViewPreset } from "@/lib/store";
+import { CARS, findSwatch, getCar, getZone, ZONES, type ZoneId } from "@/lib/cars";
+import { encodeShare, fmt, useConfig, usePrice, useStore, type Config } from "@/lib/store";
 import { gsap } from "@/lib/motion";
-import { PRESETS, viewerApi } from "@/components/three/ConfigViewer";
+import PhotoCar from "@/components/car/PhotoCar";
 import AnimatedNumber from "@/components/ui/AnimatedNumber";
-import { Arrow, Camera, Check, Expand, Pause, Play, Reset, RotL, RotR, Share, ZoneIcon, ZoomIn, ZoomOut } from "@/components/ui/Icons";
+import { Arrow, Camera, Check, Expand, Reset, Share, ZoneIcon, ZoomIn, ZoomOut } from "@/components/ui/Icons";
 
-const ConfigViewer = dynamic(() => import("@/components/three/ConfigViewer"), {
-  ssr: false,
-  loading: () => (
-    <div style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center" }}>
-      <span className="eyebrow" style={{ color: "var(--muted)" }}>Preparing 3D viewer</span>
+/** Shows the chosen car photo; drives the old car out and the new one in when the model changes. */
+function PhotoStage({ zoom }: { zoom: number }) {
+  const carId = useStore((s) => s.carId);
+  const configs = useStore((s) => s.configs);
+  const [shown, setShown] = useState(carId);
+  const wrap = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (carId === shown) return;
+    const el = wrap.current;
+    gsap.killTweensOf(el);
+    gsap.to(el, {
+      xPercent: 60, opacity: 0, filter: "blur(8px)", duration: 0.5, ease: "power3.in",
+      onComplete: () => {
+        setShown(useStore.getState().carId);
+        gsap.fromTo(el, { xPercent: -60, opacity: 0, filter: "blur(8px)" }, { xPercent: 0, opacity: 1, filter: "blur(0px)", duration: 1, ease: "expo.out" });
+      },
+    });
+  }, [carId, shown]);
+  const cfg = configs[shown];
+  return (
+    <div className="photo-stage">
+      <div className="photo-floor" />
+      <div ref={wrap} className="photo-car-wrap">
+        <div className="photo-car-zoom" style={{ transform: `scale(${zoom})` }}>
+          <PhotoCar carId={shown} paintHex={findSwatch("paint", cfg.paint).hex} finish={cfg.paintFinish} className="photo-car" />
+        </div>
+      </div>
     </div>
-  ),
-});
+  );
+}
 
 const FINISH_KEY: Partial<Record<ZoneId, keyof Config>> = { paint: "paintFinish", rims: "rimFinish", carbon: "carbonFinish" };
 
 function Viewer() {
   const env = useStore((s) => s.env);
   const setEnv = useStore((s) => s.setEnv);
-  const view = useStore((s) => s.view);
-  const setView = useStore((s) => s.setView);
-  const autoRotate = useStore((s) => s.autoRotate);
-  const setAutoRotate = useStore((s) => s.setAutoRotate);
+  const zone = useStore((s) => s.zone);
+  const [zoom, setZoom] = useState(1);
   const cfg = useConfig();
   const price = usePrice();
   const box = useRef<HTMLDivElement>(null);
@@ -48,8 +67,16 @@ function Viewer() {
     else el.requestFullscreen?.();
   };
   const snap = () => {
-    const url = viewerApi.snapshot?.();
-    if (!url) return;
+    const src = box.current?.querySelector<HTMLCanvasElement>("canvas.photo-car");
+    if (!src) return;
+    const c = document.createElement("canvas");
+    c.width = src.width + 160;
+    c.height = src.height + 160;
+    const x = c.getContext("2d")!;
+    x.fillStyle = env === "brutalist" ? "#2a2c30" : "#ecebe7";
+    x.fillRect(0, 0, c.width, c.height);
+    x.drawImage(src, 80, 80);
+    const url = c.toDataURL("image/png");
     const a = document.createElement("a");
     a.href = url;
     a.download = "carforge-3d-configuration.png";
@@ -58,7 +85,7 @@ function Viewer() {
 
   return (
     <div ref={box} className={`viewer ${env === "brutalist" ? "brutal" : ""}`}>
-      <ConfigViewer />
+      <PhotoStage zoom={zoom} />
       <div className="flash" ref={flash} />
       <div className="viewer-ui">
         <div className="viewer-bar">
@@ -68,26 +95,14 @@ function Viewer() {
           </div>
           <div style={{ display: "flex", gap: 6 }}>
             <button className="icon-btn" aria-label="Save a snapshot" title="Save a snapshot" onClick={snap}><Camera size={17} /></button>
-            <button className="icon-btn" aria-label="Reset camera" title="Reset camera" onClick={() => setView("front34")}><Reset size={17} /></button>
+            <button className="icon-btn" aria-label="Reset zoom" title="Reset zoom" onClick={() => setZoom(1)}><Reset size={17} /></button>
             <button className="icon-btn" aria-label="Full screen" title="Full screen" onClick={fullscreen}><Expand size={17} /></button>
           </div>
         </div>
         <div className="viewer-bottom">
-          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-            <div className="views">
-              <button aria-label="Rotate left" onClick={() => viewerApi.rotate?.(-45)}><RotL size={14} /></button>
-              <button aria-label="Rotate right" onClick={() => viewerApi.rotate?.(45)}><RotR size={14} /></button>
-              <button aria-label="Zoom in" onClick={() => viewerApi.zoom?.(1.2)}><ZoomIn size={14} /></button>
-              <button aria-label="Zoom out" onClick={() => viewerApi.zoom?.(-1.2)}><ZoomOut size={14} /></button>
-              <button className={autoRotate ? "on" : ""} onClick={() => setAutoRotate(!autoRotate)} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-                {autoRotate ? <Pause size={13} /> : <Play size={13} />} Auto-rotate
-              </button>
-            </div>
-            <div className="views">
-              {(Object.keys(PRESETS) as ViewPreset[]).map((v) => (
-                <button key={v} className={view === v && !autoRotate ? "on" : ""} onClick={() => setView(v)}>{PRESETS[v].label}</button>
-              ))}
-            </div>
+          <div className="views">
+            <button aria-label="Zoom in" onClick={() => setZoom((z) => Math.min(1.6, +(z + 0.15).toFixed(2)))}><ZoomIn size={14} /></button>
+            <button aria-label="Zoom out" onClick={() => setZoom((z) => Math.max(0.7, +(z - 0.15).toFixed(2)))}><ZoomOut size={14} /></button>
           </div>
           <div className="viewer-price">
             <div className="l">Indicative total</div>
@@ -95,7 +110,7 @@ function Viewer() {
           </div>
         </div>
       </div>
-      <div className="viewer-hint">Drag to rotate · scroll to zoom</div>
+      <div className="viewer-hint">{zone === "paint" ? "Live paint preview" : "Added to your spec · the photo shows paint changes"}</div>
     </div>
   );
 }
@@ -254,7 +269,7 @@ export default function Configurator() {
               </span>
             </h2>
           </div>
-          <p className="lede" data-reveal>Drag to rotate, scroll or pinch to zoom. Every change is applied to the live 3D model and the price updates as you go.</p>
+          <p className="lede" data-reveal>Pick a paint and finish and watch the car change colour. Every option you choose updates the price as you go.</p>
         </div>
         <div className="cfg-top">
           <div className="car-tabs" role="tablist" aria-label="Choose a car">

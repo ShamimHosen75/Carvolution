@@ -67,7 +67,7 @@ export default function Lineup() {
             <div className="eyebrow" style={{ color: "var(--muted)" }}>The line-up</div>
             <h2 className="display h2" style={{ margin: "18px 0 0" }} data-split>Three ways<br />to arrive.</h2>
           </div>
-          <p className="lede" data-reveal>Every car here is a full real-time 3D model. Pick one to configure it, plan the finance and book a drive.</p>
+          <p className="lede" data-reveal>Three cars, one showroom. Pick one to configure it, plan the finance and book a drive.</p>
         </div>
         <div className="lineup" data-stagger>
           {CARS.map((c, i) => <Card key={c.id} car={c} i={i} />)}

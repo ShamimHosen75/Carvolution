@@ -9,7 +9,7 @@ const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["ita
 
 export const metadata: Metadata = {
   title: "CarForge 3D — Build your own legend",
-  description: "Explore every part of the CarForge 3D line-up in real-time 3D, configure paint, wheels, brakes and interior, plan finance and book a test drive.",
+  description: "Explore the CarForge 3D line-up, configure paint, wheels, brakes and interior, plan finance and book a test drive.",
 };
 
 export const viewport: Viewport = { themeColor: "#0b0c0e", width: "device-width", initialScale: 1 };

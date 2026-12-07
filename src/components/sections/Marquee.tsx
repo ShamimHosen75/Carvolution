@@ -1,4 +1,4 @@
-const WORDS = ["Real-time 3D", "Ten paint colours", "Four finishes", "Forged wheels", "Carbon-ceramic brakes", "Bespoke leather", "Live pricing", "Private test drives"];
+const WORDS = ["Ten paint colours", "Four finishes", "Forged wheels", "Carbon-ceramic brakes", "Bespoke leather", "Live pricing", "Private test drives"];
 export default function Marquee() {
   const row = [...WORDS, ...WORDS];
   return (

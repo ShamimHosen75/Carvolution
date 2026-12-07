@@ -24,7 +24,7 @@ export default function Craft() {
         <div className="wrap">
           <div className="eyebrow" style={{ color: "var(--signal)" }}>Craftsmanship</div>
           <h2 className="display h2" style={{ margin: "18px 0 22px" }} data-split>Every detail,<br />your way.</h2>
-          <p className="lede" style={{ color: "rgba(255,255,255,.72)" }} data-reveal>Paint, wheels, brake calipers, leather and carbon. Choose each one and watch it change on the live 3D model.</p>
+          <p className="lede" style={{ color: "rgba(255,255,255,.72)" }} data-reveal>Paint, wheels, brake calipers, leather and carbon. Choose each one and build a specification that is yours alone.</p>
           <div style={{ marginTop: 30 }} data-reveal>
             <button className="btn light" onClick={() => scrollToId("configure")}>Configure yours <span className="arrow"><Arrow size={15} /></span></button>
           </div>

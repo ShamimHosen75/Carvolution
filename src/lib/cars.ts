@@ -207,7 +207,7 @@ export const CARS: CarDef[] = [
       { title: "Torque-split AWD", body: "A rear transaxle splits torque between the axles in milliseconds." },
       { title: "Track aero", body: "A fixed carbon wing and vented wings for real downforce at speed." },
     ],
-    defaults: { paint: "glacier", paintFinish: "gloss", rims: "black", rimFinish: "satin-metal", calipers: "red", interior: "nero", carbon: "natural", carbonFinish: "gloss", tint: "dark" },
+    defaults: { paint: "glacier", paintFinish: "gloss", rims: "black", rimFinish: "satin-metal", calipers: "yellow", interior: "nero", carbon: "natural", carbonFinish: "gloss", tint: "dark" },
     body: {
       length: 4.7,
       top: [[2.35, 0.44], [2.2, 0.64], [1.8, 0.8], [1.45, 0.88], [1.2, 0.9], [0.8, 0.94], [0.4, 0.98], [-1.2, 1.02], [-1.9, 1.0], [-2.25, 0.96], [-2.35, 0.7], [-2.36, 0.52]],

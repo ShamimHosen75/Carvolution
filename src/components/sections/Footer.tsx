@@ -10,7 +10,7 @@ export default function Footer() {
         <div className="footer-cols">
           <div>
             <Wordmark style={{ width: 260, height: "auto", marginBottom: 18 }} />
-            <p style={{ color: "var(--muted-d)", maxWidth: "38ch", margin: 0 }}>A concept showroom for fictional cars. Built to show what a real-time 3D buying journey can feel like.</p>
+            <p style={{ color: "var(--muted-d)", maxWidth: "38ch", margin: 0 }}>A concept showroom built to show what a modern car-buying journey can feel like.</p>
           </div>
           <div><h5>Explore</h5>{l("cars", "Line-up")}{l("model", "The model")}{l("configure", "Configurator")}</div>
           <div><h5>Buy</h5>{l("finance", "Finance")}{l("test-drive", "Test drive")}{l("showroom", "Showrooms")}</div>
